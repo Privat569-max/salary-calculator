@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Monatsabrechnung</title>
+
+<style>
+body{
+    font-family:Arial;
+    background:#f4f4f4;
+    padding:40px;
+}
+.container{
+    max-width:700px;
+    margin:auto;
+    background:white;
+    padding:25px;
+    border-radius:10px;
+}
+label{
+    display:block;
+    margin-top:15px;
+}
+input{
+    width:100%;
+    padding:10px;
+    font-size:16px;
+}
+.result{
+    margin-top:25px;
+    background:#eee;
+    padding:15px;
+    border-radius:8px;
+}
+.result p{
+    font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Monatsabrechnung</h2>
+
+<label>Umsatz (€)</label>
+<input id="umsatz" type="number" step="0.01">
+
+<label>Kredit (€)</label>
+<input id="kredit" type="number" step="0.01">
+
+<label>Bar (€)</label>
+<input id="bar" type="number" step="0.01">
+
+<label>Sonstige (€)</label>
+<input id="sonstige" type="number" step="0.01">
+
+<label>Gebühren (ohne 19%) (€)</label>
+<input id="gebuehren" type="number" step="0.01">
+
+<div class="result">
+
+<p>Gehalt Arbeitnehmer (47%): <span id="arbeitnehmer">0,00 €</span></p>
+
+<p>Gehalt Arbeitgeber (53%): <span id="arbeitgeber">0,00 €</span></p>
+
+<p>Gebühren inkl. 19%: <span id="geb19">0,00 €</span></p>
+
+<p>Hälfte Gebühren: <span id="half">0,00 €</span></p>
+
+<p>Gehalt Arbeitnehmer + Sonstige − Hälfte Gebühren:
+<span id="gesamt">0,00 €</span></p>
+
+<p>Bar − Gehalt Arbeitnehmer − Sonstige + Hälfte Gebühren:
+<span id="barend">0,00 €</span></p>
+
+</div>
+
+</div>
+
+<script>
+
+const ids=[
+'umsatz',
+'kredit',
+'bar',
+'sonstige',
+'gebuehren'
+];
+
+ids.forEach(id=>{
+document.getElementById(id).addEventListener('input',calculate);
+});
+
+function euro(value){
+return value.toLocaleString("de-DE",{
+style:"currency",
+currency:"EUR"
+});
+}
+
+function calculate(){
+
+const umsatz=parseFloat(document.getElementById("umsatz").value)||0;
+const bar=parseFloat(document.getElementById("bar").value)||0;
+const sonstige=parseFloat(document.getElementById("sonstige").value)||0;
+const geb=parseFloat(document.getElementById("gebuehren").value)||0;
+
+const arbeitnehmer=umsatz*0.47;
+const arbeitgeber=umsatz*0.53;
+
+const geb19=geb*1.19;
+const half=geb19/2;
+
+const gesamt=arbeitnehmer+sonstige-half;
+
+const barEnd=bar-arbeitnehmer-sonstige+half;
+
+document.getElementById("arbeitnehmer").textContent=euro(arbeitnehmer);
+document.getElementById("arbeitgeber").textContent=euro(arbeitgeber);
+document.getElementById("geb19").textContent=euro(geb19);
+document.getElementById("half").textContent=euro(half);
+document.getElementById("gesamt").textContent=euro(gesamt);
+document.getElementById("barend").textContent=euro(barEnd);
+
+}
+
+</script>
+
+</body>
+</html>
